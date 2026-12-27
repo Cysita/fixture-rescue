@@ -1,0 +1,205 @@
+{
+  "version": 1,
+  "title": "One free court, two outcomes · 演练",
+  "date": "2030-06-01",
+  "timezone": "local",
+  "matches": [
+    {
+      "id": "M1",
+      "event": "",
+      "group": "",
+      "label": "P1 vs P2",
+      "start": 540,
+      "duration": 25,
+      "courtId": "C1",
+      "resourceIds": [
+        "P1",
+        "P2",
+        "R1"
+      ]
+    },
+    {
+      "id": "M2",
+      "event": "",
+      "group": "",
+      "label": "P3 vs P4",
+      "start": 540,
+      "duration": 25,
+      "courtId": "C2",
+      "resourceIds": [
+        "P3",
+        "P4",
+        "R2"
+      ],
+      "locked": true
+    },
+    {
+      "id": "M3",
+      "event": "",
+      "group": "",
+      "label": "P5 vs P6",
+      "start": 570,
+      "duration": 25,
+      "courtId": "C1",
+      "resourceIds": [
+        "P5",
+        "P6",
+        "R1"
+      ],
+      "locked": true
+    }
+  ],
+  "courts": [
+    {
+      "id": "C1",
+      "name": "C1",
+      "venue": "V1",
+      "windows": [
+        {
+          "start": 540,
+          "end": 600
+        }
+      ]
+    },
+    {
+      "id": "C2",
+      "name": "C2",
+      "venue": "V1",
+      "windows": [
+        {
+          "start": 540,
+          "end": 600
+        }
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "kind": "player",
+      "id": "P1",
+      "name": "P1",
+      "rest": 5,
+      "windows": [
+        {
+          "start": 540,
+          "end": 600
+        }
+      ]
+    },
+    {
+      "kind": "player",
+      "id": "P2",
+      "name": "P2",
+      "rest": 5,
+      "windows": [
+        {
+          "start": 540,
+          "end": 600
+        }
+      ]
+    },
+    {
+      "kind": "player",
+      "id": "P3",
+      "name": "P3",
+      "rest": 5,
+      "windows": [
+        {
+          "start": 540,
+          "end": 600
+        }
+      ]
+    },
+    {
+      "kind": "player",
+      "id": "P4",
+      "name": "P4",
+      "rest": 5,
+      "windows": [
+        {
+          "start": 540,
+          "end": 600
+        }
+      ]
+    },
+    {
+      "kind": "player",
+      "id": "P5",
+      "name": "P5",
+      "rest": 5,
+      "windows": [
+        {
+          "start": 540,
+          "end": 600
+        }
+      ]
+    },
+    {
+      "kind": "player",
+      "id": "P6",
+      "name": "P6",
+      "rest": 5,
+      "windows": [
+        {
+          "start": 540,
+          "end": 600
+        }
+      ]
+    },
+    {
+      "kind": "official",
+      "id": "R1",
+      "name": "R1",
+      "rest": 5,
+      "windows": [
+        {
+          "start": 540,
+          "end": 600
+        }
+      ]
+    },
+    {
+      "kind": "official",
+      "id": "R2",
+      "name": "R2",
+      "rest": 5,
+      "windows": [
+        {
+          "start": 540,
+          "end": 600
+        }
+      ]
+    },
+    {
+      "kind": "official",
+      "id": "R3",
+      "name": "R3",
+      "rest": 5,
+      "windows": [
+        {
+          "start": 540,
+          "end": 600
+        }
+      ]
+    }
+  ],
+  "closures": [
+    {
+      "courtId": "C1",
+      "start": 540,
+      "end": 570,
+      "reason": "Wet surface"
+    }
+  ],
+  "answers": [],
+  "issues": [],
+  "rules": {
+    "now": 535,
+    "step": 30,
+    "deadline": 600,
+    "extension": 0,
+    "travel": 0,
+    "keepPlayerOrder": true,
+    "preference": "games"
+  }
+}

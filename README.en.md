@@ -48,6 +48,8 @@ Try **保留空档** (Reserve the gap) in step 3. This closes C2 for that interv
 
 If approved, add a spare via **规则 → 开放场地 → 新增备用场地**. Enter `C3`, venue `East`, window `09:00–09:25`. Save and recalculate. G1 moves to C3 at 09:00. Court restrictions still apply.
 
+[CourtHive example · One free court, two outcomes](examples/courthive/). Try two ready-to-import JSON projects from a one-way CSV handoff. Only M3’s umpire changes. Can M1 still use the 09:30 slot?
+
 ## Bring your own schedule
 
 1. **Import the current fixtures** as XLSX, CSV, TSV or pasted cells. Ordinary workbooks default to the first sheet. For groups sharing courts or people, remove unrelated sheets and select **合并全部工作表 → 重新导入** (Merge all sheets → Re-import).
