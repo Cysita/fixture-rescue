@@ -1,13 +1,32 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
+import { createElement, createRef } from 'react'
+import { renderToStaticMarkup } from 'react-dom/server'
 import type { Placement } from '../contract'
 import { exportFile } from '../io/export'
 import { verify } from '../verify'
 import { runJob } from '../workers/jobs'
+import { Feedback } from './Feedback'
 import { check, exercise, slots, type Case } from './task'
 import { assess, elapsed, pair, summary, type Outcome } from './session'
 
 const recipients = { P: ['W', 'X', 'Y', 'R8', 'R9'], A: ['A', 'B', 'C', 'R1'], B: ['H', 'L', 'M', 'R5'] }
+
+test('optional feedback keeps the jump target focusable, relay consent visible and answers out of links', () => {
+  const runs: Outcome[] = [{ id: 'P', method: 'tool', status: 'stopped', time: { status: 'untimed' }, retried: false }]
+  for (const en of [false, true]) {
+    const html = renderToStaticMarkup(createElement(Feedback, {
+      titleRef: createRef<HTMLHeadingElement>(), runs, assessment: undefined, practiced: true,
+      t: (zh, english) => en ? english : zh, copies: { last: undefined, copy: async () => {} },
+    }))
+    assert.match(html, /<h2 tabindex="-1">/i)
+    assert.match(html, en ? /No GitHub account.*consent.*publicly/ : /没有 GitHub 账号.*同意.*公开转述/)
+    assert.match(html, en ? /never automatic.*shows your account/ : /应用不会发送.*会显示账号/)
+    assert.match(html, en ? /<textarea[^>]*readonly[^>]*>[^<]*stopped/i : /<textarea[^>]*readonly[^>]*>[^<]*中止/i)
+    assert.deepEqual([...html.matchAll(/href="([^"]+)"/g)].map(m => m[1]), ['https://github.com/Cysita/fixture-rescue/issues/1'])
+    assert.doesNotMatch(html, /<form|<input/)
+  }
+})
 
 async function solved(id: Case) {
   const s = exercise(id)

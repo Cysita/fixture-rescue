@@ -65,6 +65,8 @@
 .fp-changes b { margin-right: 8px }
 .fp-focus { max-width: 750px; margin: 32px auto }
 .fp-focus .fp-actions { margin-top: 22px }
+.fp-result-heading { justify-content: space-between }
+.fp-feedback h2 { scroll-margin-top: 16px }
 .fp-feedback, .fp-comparison { margin-block: 16px }
 .fp-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 14px }
 .fp-fields label { font-size: 14px; display: flex; flex-direction: column; justify-content: end; gap: 6px }
@@ -86,6 +88,9 @@
   .fp-lead { margin-bottom: 16px }
   .fp-lead > p:first-of-type { font-size: 15px }
   .fp .fp-privacy { margin-block: 10px; gap: 6px }
+  .fp-fields { gap: 8px }
+  .fp-fields label { gap: 4px }
+  .fp-feedback textarea { field-sizing: content; min-height: 4em }
   .fp h2, .fp-options h2 { font-size: 18px }
   .fp-options section > p { margin-block: 6px 14px }
   .fp-meta span { order: 3; width: 100% }

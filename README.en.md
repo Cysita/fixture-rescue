@@ -17,7 +17,9 @@ Have 6–10 minutes? Try two more tasks, one manually on the page and one with t
 
 For repeats on this page and other ineligible pairs, the feedback preview explains the exclusion and omits times and differences. A refresh clears the page's memory of previous attempts. Please leave the first-attempt box unchecked when repeating the tasks.
 
-Even a stopped attempt can help. Preview the short summary and decide whether to copy it into the [public discussion](https://github.com/Cysita/fixture-rescue/issues/1). GitHub shows your account publicly. Omit locations, names, teams, contact details, files, screenshots and schedules. Refreshing or closing the page clears the result.
+Even if you stop early, you can choose **Optional feedback** at the top of the results. Review the summary and decide whether to copy it into the [public discussion](https://github.com/Cysita/fixture-rescue/issues/1). Nothing is sent automatically. Posting on GitHub requires signing in and shows your account publicly. Without an account, you can tell the person who sent you the link which step was hardest. Ask them to get your consent before sharing it publicly. Omit locations, names, teams, contact details, files, screenshots and schedules.
+
+You can read the comparison instructions and return to your single-task result. Starting the comparison, choosing **Clear results and return to start**, refreshing or closing the page clears the preview. To share the English drill, copy `https://cysita.github.io/fixture-rescue/#pilot-en`. The link contains no answers.
 
 </details>
 

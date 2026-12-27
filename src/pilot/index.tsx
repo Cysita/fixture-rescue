@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { ArrowRight, ArrowUpRight, CheckCircle2, Download, Timer } from 'lucide-react'
+import { ArrowDown, ArrowRight, ArrowUpRight, CheckCircle2, Download, Timer } from 'lucide-react'
 import { save } from '../App'
 import { exportFile } from '../io/export'
 import { Mark } from '../ui'
@@ -76,6 +76,7 @@ export function Pilot({ english }: { english: boolean }) {
   const [pairsStarted, setPairsStarted] = useState(0)
   const [independent, setIndependent] = useState(false)
   const main = useRef<HTMLElement>(null)
+  const feedbackTitle = useRef<HTMLHeadingElement>(null)
   const paired = trials.length === 2
   const assessment = paired ? assess(runs, independent, pairsStarted > 1) : undefined
   const copies = usePreviewCopy(page, en)
@@ -115,6 +116,11 @@ export function Pilot({ english }: { english: boolean }) {
     setRuns([])
     setIndependent(false)
     setPage('welcome')
+  }
+  function showFeedback() {
+    // Keep the language-specific trial URL when jumping within results.
+    feedbackTitle.current?.focus({ preventScroll: true })
+    feedbackTitle.current?.scrollIntoView({ block: 'start' })
   }
   return <div className="fp">
     <header className="mast"><div className="fp-wrap">
@@ -162,9 +168,12 @@ export function Pilot({ english }: { english: boolean }) {
           'Each clock runs from seeing the fixtures through a successful schedule and recipient check, including corrections. Edit slots by hand for one task. Use generated changes and drafts for the other. Choose recipients yourself in both.')}</p>
         <p>{t('请独立在本页完成，不查答案。两题间可以休息。切走页面、计时中断或超时后仍可练习，用时不比较。第二题结束前不展示第一题的答案。',
           'Work independently on this page without looking up solutions. Rest between tasks. Leaving the page, interruptions or overtime exclude a comparison. Results stay hidden until you finish or stop.')}</p>
+        {!!runs.length && <p>{t('开始第一题会清空单题结果和反馈预览。', 'Starting the first task clears your earlier result and feedback preview.')}</p>}
         <div className="fp-actions">
           <button className="btn primary" onClick={() => begin(pair())}>{t('开始第一题并计时', 'Start first timed task')}</button>
-          <button className="link" onClick={home}>{t('返回', 'Back')}</button>
+          <button className="link" onClick={() => setPage(runs.length ? 'results' : 'welcome')}>
+            {runs.length ? t('返回单题结果', 'Back to results') : t('返回', 'Back')}
+          </button>
         </div>
       </section>}
       {page === 'round' && <Round trial={next} index={runs.length} start={start} finish={finish} t={t}/>}
@@ -177,18 +186,22 @@ export function Pilot({ english }: { english: boolean }) {
           <button className="link" onClick={() => setPage('results')}>{t('到此结束', 'Finish here')}</button>
         </div>
       </section>}
-      {page === 'results' && <>
-        <h1>{runs.every(r => r.status === 'finished') && runs.length === trials.length
-          ? t('改排和通知对象都已核对', 'Schedule and recipients checked')
-          : t('已结束，可以直接离开', 'All done. You can leave now.')}</h1>
+      {/* Keep the preview and optional answers while reading the comparison instructions. */}
+      {(page === 'results' || (page === 'ready' && runs.length > 0)) && <div hidden={page === 'ready'}>
+        <div className="fp-actions fp-result-heading">
+          <h1>{runs.every(r => r.status === 'finished') && runs.length === trials.length
+            ? t('改排和通知对象都已核对', 'Schedule and recipients checked')
+            : t('已结束，可以直接离开', 'All done. You can leave now.')}</h1>
+          <button className="btn tint" onClick={showFeedback}>{t('自愿反馈', 'Optional feedback')}<ArrowDown aria-hidden="true"/></button>
+        </div>
         <div className="fp-columns">{runs.map(r => <Result key={r.id} t={t} run={r}/>)}</div>
         {assessment !== undefined && <Comparison assessment={assessment} set={setIndependent} t={t}/>}
         <div className="fp-links">
           {!paired && !!runs.length && <button className="link" onClick={() => setPage('ready')}>{t('再试两题，对照手排与工具', 'Compare manual and assisted tasks')}<ArrowRight size={16}/></button>}
-          <button className="link" onClick={home}>{t('返回试用首页', 'Back to start')}</button>
+          <button className="link" onClick={home}>{t('清空本次结果并返回首页', 'Clear results and return to start')}</button>
         </div>
-        <Feedback runs={runs} assessment={assessment} practiced={practiced} t={t} copies={copies}/>
-      </>}
+        <Feedback titleRef={feedbackTitle} runs={runs} assessment={assessment} practiced={practiced} t={t} copies={copies}/>
+      </div>}
       {(page === 'welcome' || page === 'results') && <Replay key={page} t={t} copies={copies}/>}
     </main>
   </div>

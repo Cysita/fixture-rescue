@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type RefObject } from 'react'
 import { Copy, ExternalLink, ShieldCheck } from 'lucide-react'
 import { summary } from './session'
 import type { Assessment, Outcome, Translate } from './session'
@@ -53,7 +53,8 @@ function CopyPreview({ text, t, copies, replay = false }: { text: string; t: Tra
   </>
 }
 
-export function Feedback({ t, runs, assessment, practiced, copies }: {
+export function Feedback({ titleRef, t, runs, assessment, practiced, copies }: {
+  titleRef: RefObject<HTMLHeadingElement>
   t: Translate; runs: Outcome[]; assessment?: Assessment; practiced: boolean; copies: Copies
 }) {
   const [role, setRole] = useState(0)
@@ -75,8 +76,9 @@ export function Feedback({ t, runs, assessment, practiced, copies }: {
   const extras = fields.filter(f => f.value).map(f => f.label + ' ' + f.options[f.value - 1])
   const text = [summary(t, runs, assessment, practiced), ...extras].join('\n')
   return <section className="fp-card fp-feedback">
-    <h2>{t('愿意说说哪里卡住了吗？', 'What worked or got in the way?')}</h2>
-    <p>{t('以下都可跳过。先看预览，再决定是否复制并自行粘贴到公开讨论。', 'All optional. Review first, then decide whether to copy and paste this into the public discussion.')}</p>
+    <h2 ref={titleRef} tabIndex={-1}>{t('反馈预览（选填）', 'Feedback preview (optional)')}</h2>
+    <p>{t('没有 GitHub 账号？可以只告诉发来链接的人哪一步最费事，请对方征得你同意再公开转述。',
+      'No GitHub account? You can tell the sender what was hardest. Ask them to get your consent before posting it publicly.')}</p>
     <div className="fp-fields">
       {fields.map(({ label, options, value, set }, i) => <label key={i}>{label}
         <select value={value} onChange={e => set(e.target.selectedIndex)}>
