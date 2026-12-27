@@ -19,7 +19,7 @@ type Panel = { type: 'examples' | 'import' | 'export' | 'about' | 'help' | 'revi
 
 const repository = 'https://github.com/Cysita/fixture-rescue'
 
-function Mark() {
+export function Mark() {
   return <svg className="mark" viewBox="0 0 40 40" aria-hidden="true" fill="none">
     <rect width="40" height="40" rx="11" fill="#b4f481"/>
     <path d="M9 11H30L25 16H9ZM9 19H22L17 24H9ZM9 27H15L9 33Z" fill="#103e38"/>

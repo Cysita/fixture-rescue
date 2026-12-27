@@ -11,7 +11,7 @@ import { Workbench } from './ui'
 import type { Job, Reply } from './workers/jobs'
 import TaskWorker from './workers/worker?worker&inline'
 
-function save(file: Download) {
+export function save(file: Download) {
   const content = typeof file.content === 'string' ? file.content : new Uint8Array(file.content)
   const url = URL.createObjectURL(new Blob([content], { type: file.mime }))
   const link = document.createElement('a')

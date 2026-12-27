@@ -6,9 +6,24 @@ A court closes after the schedule goes out. Who needs to move, and can you still
 
 Double-click `Fixture-Rescue.html` to open it offline in a modern desktop browser. Both versions process files locally. No sign-in, uploads, telemetry or automatic messages.
 
+**[Try a three-minute court closure drill in English](https://cysita.github.io/fixture-rescue/#pilot-en)** · [中文试用](https://cysita.github.io/fixture-rescue/#pilot)
+
+Start with five fictional games. Review the revised slots, protect a locked match and identify the teams and referees who need an update. No files required. Skip timing or stop at any point. Offline, choose **切换演练 → 封场改排小练习** and then **English** in the new tab.
+
+<details>
+<summary>Optional comparison, feedback and local replay</summary>
+
+Have 6–10 minutes? Try two more tasks, one manually on the page and one with the tool. Task and method order are randomized. Each clock runs from seeing prepared fixtures through a successful schedule and recipient check, including corrections. Neither interruptions, overtime (4 minutes per task), incomplete attempts nor unnecessary changes qualify for a comparison. Confirm only if these were your first independent attempts, without prior answers or interruptions. Task and order can affect the results. This measures one person's work on prepared fixtures only. The trial also explains how to replay a past incident locally, including learning, setup, checks and fallback costs.
+
+For repeats on this page and other ineligible pairs, the feedback preview explains the exclusion and omits times and differences. A refresh clears the page's memory of previous attempts. Please leave the first-attempt box unchecked when repeating the tasks.
+
+Even a stopped attempt can help. Preview the short summary and decide whether to copy it into the [public discussion](https://github.com/Cysita/fixture-rescue/issues/1). GitHub shows your account publicly. Omit locations, names, teams, contact details, files, screenshots and schedules. Refreshing or closing the page clears the result.
+
+</details>
+
 The default curling example has missing information, so it only allows a trial run. To try the Excel exports, open the [synthetic 96-match tournament](https://cysita.github.io/fixture-rescue/#demo=doubles-96) and choose **计算改排方案** (Calculate) → **导出与通知草稿** (Export and draft notices).
 
-The UI and exports use Simplified Chinese. English column headings work too.
+The organizer trial is bilingual. The full workbench and Excel exports use Simplified Chinese. English column headings work too.
 
 ![Aberdeen trial with two proposed changes highlighted in green and pending commitments on the right](docs/workbench.png)
 

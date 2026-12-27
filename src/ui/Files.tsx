@@ -10,6 +10,7 @@ type Common = { app: WorkbenchProps; close: Close }
 
 export function Examples({ app, close, load }: Common & { load: (example: Example) => void }) {
   return <Dialog title="选择演练" close={close}>
+    <a className="link" href="#pilot" target="_blank" rel="noreferrer">封场改排小练习 · 中文 / English（新窗口）↗</a>
     <p className="help">切换会替换当前排期。需要保留修改时，请先保存项目。</p>
     {app.scenario && <button className="link" onClick={() => app.actions.download('project')}><Download size={15}/>保存当前项目</button>}
     {app.examples.map(e => <button className="example" key={e.id} onClick={() => load(e)}>

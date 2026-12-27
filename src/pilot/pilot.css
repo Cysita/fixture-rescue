@@ -1,0 +1,103 @@
+.fp { --gutter: clamp(14px, 3.4vw, 32px); font-size: 15px; line-height: 1.6 }
+.fp-wrap { width: min(100%, 1060px); margin: auto; padding-inline: var(--gutter) }
+.fp header .fp-wrap, .fp-meta, .fp-links, .fp-actions, .fp-meta span, .fp-lock, .fp-privacy,
+.fp fieldset label, .fp-comparison label { display: flex; align-items: center; gap: 10px }
+.fp header .fp-wrap, .fp-meta, .fp-links { justify-content: space-between; min-height: 62px }
+.fp header .seg { background: #ffffff20 }
+.fp header .seg button { color: white; min-height: 33px }
+.fp header .seg button[aria-pressed=true] { color: var(--pine) }
+.fp main { padding-block: clamp(20px, 4vh, 44px) 50px }
+.fp main:focus { outline: none }
+.fp h1 { color: var(--pine); font-size: clamp(22px, 3vw, 32px); line-height: 1.32 }
+.fp h2 { font-size: 19px; line-height: 1.4 }
+.fp p, .fp li { color: var(--sub); margin: 10px 0 }
+.fp strong { color: var(--deep) }
+.fp .link { font-size: 14px; min-height: 40px; text-align: start }
+.fp .btn { min-height: 44px; height: auto; padding: 8px 16px; font-size: 15px; white-space: normal }
+.fp .btn:disabled, .fp fieldset:disabled { opacity: .58 }
+.fp-lead { max-width: 850px; margin: 8px 0 24px }
+.fp-lead h1 { font-size: clamp(25px, 4vw, 38px); margin-block: 8px }
+.fp-lead > p:first-of-type { font-size: 17px; max-width: 760px }
+.fp .fp-privacy { align-items: start; font-size: 13px; max-width: 770px; margin-block: 14px }
+.fp-privacy svg { color: var(--teal); margin-top: 1px }
+.fp-kicker { color: var(--teal); font-size: 14px; font-weight: 650 }
+.fp-meta, .fp-links, .fp-actions { flex-wrap: wrap }
+.fp-meta { color: var(--teal); min-height: 44px; font-size: 14px; margin-bottom: 10px }
+.fp-meta span { color: var(--sub); gap: 5px }
+.fp-meta .link { color: var(--amber) }
+.fp-rules { max-width: 880px }
+.fp-columns { display: grid; gap: 18px; grid-template-columns: 1.18fr 1fr; margin-top: 22px; align-items: start }
+.fp-columns:empty { display: none }
+.fp-columns > :only-child { grid-column: 1 / -1 }
+.fp-card { min-width: 0; border: 1px solid var(--edge); border-radius: 14px; box-shadow: var(--shadow);
+  padding: clamp(15px, 2.35vw, 26px); background: white }
+.fp-options { grid-template-columns: 1fr 1fr; align-items: stretch }
+.fp-options section { display: flex; flex-direction: column; align-items: start }
+.fp-options section:first-child { border-color: #9bcec2; border-top: 4px solid var(--teal); padding-top: calc(clamp(15px, 2.35vw, 26px) - 3px) }
+.fp-options section > p { flex: 1; margin-bottom: 20px }
+.fp-options h2 { margin-top: 6px; font-size: 21px }
+.fp-actions { gap: 10px 18px }
+.fp table { margin-top: 15px; border-collapse: collapse; font-size: 14px; width: 100% }
+.fp th, .fp td { text-align: start; border-bottom: 1px solid var(--edge); padding: 9px 6px; font-weight: 400 }
+.fp thead th { font-size: 13px; color: var(--sub); background: var(--muted) }
+.fp td { white-space: nowrap }
+.fp td:last-child { width: 31% }
+.fp table select { font-size: 14px; padding: 7px; min-height: 40px }
+.fp table small { display: block; color: var(--sub) }
+.fp table small.warning { color: var(--danger) }
+.fp-moved { background-color: var(--pale) }
+.fp-lock { font-size: 13px; gap: 5px; color: var(--sub) }
+.fp-calculate, .fp-submit { width: 100%; margin-top: 6px }
+.fp fieldset { border: 0; padding: 0; min-width: 0; margin: 12px 0 }
+.fp legend { padding: 0; color: var(--sub); font-size: 13px }
+.fp-choices { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; margin-top: 5px }
+.fp fieldset label { justify-content: center; min-height: 43px; font-weight: 600;
+  border-radius: 8px; border: 1px solid var(--edge); cursor: pointer }
+.fp fieldset label:has(:checked) { color: var(--deep); background: var(--pale); border-color: #9bcec2 }
+.fp input[type=checkbox] { flex: none }
+.fp .fp-small { font-size: 13px; text-align: center; margin-bottom: 0 }
+.fp .fp-warning { color: var(--amber); background: #fff4dd; border-radius: 8px; padding: 8px 12px }
+.fp summary { color: var(--deep); font-weight: 600; padding: 8px 0; line-height: 1.55 }
+.fp-notices, .fp-download { font-size: 14px; margin-top: 8px }
+.fp-notices > div { padding: 10px; border-top: 1px solid var(--edge); background: var(--muted) }
+.fp-notices p { margin: 2px 0; white-space: pre-line; font-size: 13px; overflow-wrap: anywhere }
+.fp-changes > div { padding: 7px 0; border-bottom: 1px solid var(--edge) }
+.fp-changes b { margin-right: 8px }
+.fp-focus { max-width: 750px; margin: 32px auto }
+.fp-focus .fp-actions { margin-top: 22px }
+.fp-feedback, .fp-comparison { margin-block: 16px }
+.fp-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 14px }
+.fp-fields label { font-size: 14px; display: flex; flex-direction: column; justify-content: end; gap: 6px }
+.fp textarea { font-size: 14px; color: var(--sub); margin-bottom: 8px; background: var(--muted) }
+.fp-replay { padding-block: 9px }
+.fp-replay ol { padding-left: 21px }
+@media (max-width: 800px) {
+  .fp-columns, .fp-fields { grid-template-columns: 1fr; gap: 13px }
+  .fp-columns { margin-top: 14px }
+  .fp-links, .fp-meta { gap: 0 15px; margin-block: 7px }
+  .fp .btn { font-size: 14px }
+  .fp select { font-size: 16px }
+}
+@media (max-width: 540px) {
+  .fp { font-size: 14px }
+  .fp main { padding-top: 12px }
+  .fp header .fp-wrap { min-height: 54px }
+  .fp .seg button { padding: 4px 9px }
+  .fp-lead { margin-bottom: 16px }
+  .fp-lead > p:first-of-type { font-size: 15px }
+  .fp .fp-privacy { margin-block: 10px; gap: 6px }
+  .fp h2, .fp-options h2 { font-size: 18px }
+  .fp-options section > p { margin-block: 6px 14px }
+  .fp-meta span { order: 3; width: 100% }
+  .fp th, .fp td { padding: 6px 3px; font-size: 13px }
+  .fp table select { padding-inline: 2px; min-width: 101px; font-size: 14px }
+  .fp table th b { display: block }
+  .fp-actions { gap: 4px 13px }
+}
+@media (max-width: 360px) {
+  .fp .brand span { font-size: 14px }
+  .fp .seg button { padding-inline: 6px }
+  .fp .btn { padding-inline: 10px }
+  .fp .link { font-size: 13px }
+  .fp table td { font-size: 12px }
+}
