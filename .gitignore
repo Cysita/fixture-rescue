@@ -1,0 +1,9 @@
+node_modules/
+dist/
+offline/
+coverage/
+*.local
+*.tsbuildinfo
+DEV-NOTES.md
+.env*
+*.log

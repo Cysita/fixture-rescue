@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "title": "罗利垒球 · 雨后跨日补赛演练",
+  "date": "2023-05-19",
+  "timezone": "America/New_York",
+  "courts": [
+    {"id":"F3","name":"3 号场","venue":"Walnut Creek","windows":[{"start":1140,"end":1350}]},
+    {"id":"F1","name":"1 号场","venue":"Walnut Creek","windows":[{"start":2100,"end":2370}]}
+  ],
+  "resources": [
+    {"id":"RA","name":"甲队","kind":"team","rest":null},
+    {"id":"RB","name":"乙队","kind":"team","rest":null},
+    {"id":"RC","name":"丙队","kind":"team","rest":null}
+  ],
+  "matches": [
+    {"id":"RAL-AB","event":"男子垒球","group":"40 AAA","label":"甲队 vs 乙队","start":1140,"duration":90,"courtId":"F3","resourceIds":["RA","RB"],"unplayed":true},
+    {"id":"RAL-BC","event":"男子垒球","group":"40 AAA","label":"乙队 vs 丙队","start":1200,"duration":90,"courtId":"F3","resourceIds":["RB","RC"],"unplayed":true},
+    {"id":"RAL-CA","event":"男子垒球","group":"40 AAA","label":"丙队 vs 甲队","start":1260,"duration":90,"courtId":"F3","resourceIds":["RC","RA"],"unplayed":true}
+  ],
+  "closures": [
+    {"courtId":"F3","start":1260,"end":1350,"reason":"演练假设，周五 21:00 后本场地停用"}
+  ],
+  "rules": {"now":1260,"step":30,"deadline":1350,"extension":1020,"travel":null,"keepPlayerOrder":true,"preference":"time"},
+  "issues": [
+    {"code":"historical-replay","severity":"gap","message":"仅供复演。假设现场已逐场确认三场均未开赛。报道只能确认大范围雨停，无法逐场排除中断续赛，也未核实场外承诺。不得据此通知。"},
+    {"code":"duration","severity":"gap","message":"90 分钟是周六补赛的预留长度。周五纸面上每小时开一场，图中按新时长绘制的重叠不能用来判定旧表冲突。"},
+    {"code":"availability","severity":"gap","message":"仅演练周六 1 号场 11:00–15:30 这个窗口。停用、可用时间和完赛上限均为模型假设，未核对其他赛程。"},
+    {"code":"roster","severity":"gap","message":"仅用三支队的本地代号，个人名单和兼项未核实。"},
+    {"code":"officials","severity":"gap","message":"裁判与工作人员的安排未知。"},
+    {"code":"source","severity":"note","message":"SSUSA 罗利 2023。周五前版 https://www.seniorsoftball.com/wc/wc2023/ACC-23-50.pdf#page=1 ，当晚修订 https://seniorsoftball.com/multimedia/23_SCHED_ACC_S2recovery_r1.pdf#page=18 。"},
+    {"code":"historical-schedule","severity":"note","message":"公告对照（当地排定时刻）按 RAL-AB、RAL-BC、RAL-CA 的次序，周五 3 号场 19:00、20:00、21:00 改为周六 1 号场 11:00、12:30、14:00。实际开赛时间未核实。"}
+  ],
+  "answers": []
+}

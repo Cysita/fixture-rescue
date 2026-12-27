@@ -1,0 +1,145 @@
+.dialog {
+  width: min(560px, calc(100vw - 30px));
+  max-height: min(88vh, 920px);
+  max-height: min(90dvh, 920px);
+  border: 1px solid #d7e1e4;
+  background: white;
+  color: var(--ink);
+  border-radius: 15px;
+  padding: 0;
+  box-shadow: 0 24px 88px #0a212f33;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+.dialog.wide { width: min(690px, calc(100vw - 30px)) }
+.dialog[open] { display: flex; flex-direction: column }
+.dialog::backdrop { background: #071e2aa1; backdrop-filter: blur(2px) }
+.dialog-head, .dialog-foot, .row-title, .check, .closure-row, .closure-row button:first-child,
+.window, .person, .detail-route, .download, .options strong, .answer-feedback {
+  display: flex;
+  align-items: center;
+}
+.dialog-head, .dialog-foot { padding: 14px 23px; gap: 12px; flex-shrink: 0 }
+.dialog-head { border-bottom: 1px solid var(--line); justify-content: space-between }
+.dialog-head .icon { margin-right: -8px }
+.dialog-head h2 { font-size: 18px }
+.dialog-body { padding: 21px 23px 24px; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin }
+.dialog-body > * + * { margin-top: 14px }
+.dialog-body h3 + p { margin-top: 6px }
+.dialog-body p, .dialog-body li { line-height: 1.75 }
+.dialog-body ul { padding-left: 20px; color: var(--sub); font-size: 13px }
+.dialog-body ul li + li { margin-top: 8px }
+.dialog-foot { justify-content: flex-end; border-top: 1px solid var(--line) }
+.dialog-foot > .link { margin-right: auto }
+.dialog .help { color: var(--sub); font-size: 13px }
+.dialog .id { margin-inline: 4px }
+.row-title { gap: 10px; justify-content: space-between }
+.notice { display: flex; align-items: flex-start; padding: 10px 12px; gap: 8px; background: #f0f5fa; color: #3b5a71; font-size: 13px; border-radius: 8px; line-height: 1.6; overflow-wrap: anywhere }
+.notice svg:first-child { flex: none; margin-top: 2px }
+.notice.error { color: var(--danger); background: #fff0ea }
+.notice.gap { color: #865017; background: #fff7e4 }
+.notice.ok { color: var(--deep); background: var(--pale) }
+.issues { display: grid; gap: 7px }
+.summary { border-top: 1px solid var(--edge); padding-top: 12px; font-size: 13px }
+.summary > summary { color: var(--sub); cursor: pointer; font-weight: 600 }
+.summary > summary:hover { color: var(--teal) }
+.summary > * + * { margin-top: 10px }
+.field { display: grid; gap: 6px; min-width: 0 }
+.field > span { color: var(--sub); font-size: 13px; font-weight: 550 }
+.pair, .options { display: grid; grid-template-columns: 1fr 1fr; gap: 13px 16px }
+.check { gap: 9px; font-weight: 550; cursor: pointer }
+.closure-row { gap: 8px; border-radius: 8px; margin: 7px 0; background-color: var(--muted); padding-inline: 10px }
+.closure-row.on { background: var(--pale); color: var(--deep) }
+.closure-row button:first-child { flex: 1; gap: 9px; text-align: left; min-width: 0; min-height: 38px; padding-block: 8px; font-size: 13px }
+.closure-row b { flex-shrink: 0 }
+.closure-row button svg { margin-left: auto }
+.closure-row button:hover, .person:hover { color: var(--teal) }
+.court-choices { display: grid; grid-template-columns: repeat(auto-fill, minmax(102px, 1fr)); gap: 8px; max-height: 215px; overflow-y: auto; padding: 2px }
+.court-choices button { border: 1px solid var(--edge); border-radius: 8px; display: grid; gap: 4px; padding: 9px; position: relative; text-align: left; overflow-wrap: anywhere }
+.court-choices button:hover { border-color: #85bbae }
+.court-choices small { color: var(--sub); font-size: 11px }
+.court-choices button[aria-pressed=true] { background: var(--pale); color: var(--deep); border-color: #4ea494 }
+.court-choices button svg { position: absolute; top: 5px; right: 5px }
+.court-choices strong { padding-right: 9px }
+.windows { display: grid; gap: 12px }
+.window { gap: 8px; align-items: flex-end }
+.window .pair { flex: 1 }
+.person { margin-top: 0; width: 100%; padding: 10px 0; gap: 7px; border-bottom: 1px solid var(--line); justify-content: space-between; text-align: left; font-size: 13px }
+.person small { color: var(--sub); margin-left: auto }
+.detail-route { padding: 14px; border-radius: 8px; justify-content: space-between; gap: 8px; background: var(--muted); color: var(--teal); font-size: 13px; flex-wrap: wrap }
+.detail-route .route { font-size: 15px }
+.makeup-entry .help { margin-top: 6px }
+.missing { background: var(--muted); border-radius: 8px; padding: 14px }
+.time-missing > .field { min-width: 122px }
+.time-missing > p { flex: 1 }
+.time-missing { display: flex; gap: 10px; align-items: flex-end; margin: 10px 0 }
+.question h2 { font-size: 18px; line-height: 1.6 }
+.witness { background: #f2f6f8; color: #345264; padding: 13px 16px; border-radius: 7px; line-height: 1.8; margin: 12px 0 15px; font-size: 14px }
+.witness.lines > div + div { margin-top: 6px; padding-top: 6px; border-top: 1px solid #dae5e9 }
+.options { grid-template-columns: repeat(auto-fit, minmax(min(229px, 100%), 1fr)); gap: 10px }
+.options button { display: flex; flex-direction: column; align-items: flex-start; text-align: left; gap: 9px; border: 1px solid #c8d9d8; border-radius: 10px; padding: 14px }
+.options button:hover, .options button:focus-visible { background: #f1fbf8; border-color: var(--teal) }
+.options strong { gap: 8px; font-size: 15px }
+.options strong span { background: var(--pale); border-radius: 5px; color: var(--deep); min-width: 23px; height: 23px; display: grid; place-items: center; font-size: 13px }
+.options button > span:not(.link) { color: var(--sub); line-height: 1.75; font-size: 13px }
+.options button .link { margin-top: auto }
+.question .summary { margin-top: 14px }
+.pairing { display: grid; padding: 8px; background: var(--muted); width: 100%; gap: 3px; border-radius: 6px; text-align: left }
+.pairing span + span { color: var(--sub) }
+.pairing:hover { background: var(--pale) }
+.answer-feedback { gap: 8px; align-items: flex-start; color: var(--deep); font-size: 13px }
+.answer-feedback > svg { margin-top: 2px }
+.drop {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 22px;
+  border: 1px dashed #99bab6;
+  border-radius: 11px;
+  background: #f6faf9;
+  position: relative;
+  cursor: pointer;
+}
+.drop:hover, .drop.on, .drop:focus-within { border-color: var(--teal); background: var(--pale) }
+.drop svg { color: var(--teal) }
+.drop span { font-size: 12px; color: var(--sub) }
+.drop input { position: absolute; inset: 0; opacity: 0; width: 100%; cursor: pointer }
+.mapping { max-height: 245px; overflow: auto; padding: 4px; scrollbar-width: thin }
+.download, .example { border: 1px solid var(--edge); border-radius: 9px; padding: 13px 15px; width: 100%; text-align: left }
+.download { gap: 12px }
+.download:hover:not(:disabled), .example:hover { border-color: #a6c5c2; background: #f7fbfb }
+.download > svg { width: 20px; color: var(--teal) }
+.download > svg:last-child { margin-left: auto; width: 17px; color: var(--sub) }
+.download > span { display: grid; gap: 4px; font-weight: 600 }
+.download small { font-weight: 400; color: var(--sub) }
+.draft { display: grid; gap: 5px; margin-top: 12px; padding: 12px; background: var(--muted); border-radius: 8px }
+.draft p { white-space: pre-wrap; user-select: text }
+.example { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 6px 10px }
+.example strong { font-size: 15px }
+.example > span, .example > small { grid-column: 1 / -1; color: var(--sub); font-size: 13px }
+.example > small { color: var(--teal); font-size: 12px }
+.example svg { color: var(--sub); width: 17px }
+@media (max-width: 600px) {
+  .dialog[open], .dialog.wide[open] { width: calc(100vw - 16px); max-width: none; max-height: calc(100dvh - 26px); border-radius: 12px }
+  .dialog-head, .dialog-foot { padding: 11px 14px; gap: 8px }
+  .dialog-head h2 { font-size: 16px }
+  .dialog-body { padding: 15px }
+  .dialog-body .seg.grow button { padding: 4px 7px; font-size: 12px }
+  .dialog-body .pair { gap: 10px }
+  .dialog-foot .btn { padding: 0 10px }
+  .dialog-foot .actions { gap: 6px }
+  .dialog-foot .link { font-size: 12px }
+  .dialog-body .options button { padding: 12px }
+  .court-choices { grid-template-columns: 1fr 1fr 1fr }
+  .court-choices button { padding: 7px }
+  .question h2 { font-size: 16px }
+  .witness { font-size: 13px; padding: 10px 12px }
+  .closure-row button:first-child { flex-wrap: wrap }
+}
+@media (max-width: 380px) {
+  .dialog-foot .btn { padding: 0 7px; font-size: 12px }
+  .dialog-foot .btn svg { display: none }
+  .dialog-body .field > span { font-size: 12px }
+}
